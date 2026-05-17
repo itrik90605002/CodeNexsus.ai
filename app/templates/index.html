@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CodeNexsus.ai</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Chat history">
+        <div class="brand">
+          <div class="brand-mark"><i data-lucide="sparkles"></i></div>
+          <div>
+            <h1>CodeNexsus.ai</h1>
+            <p id="systemStatus">Starting</p>
+          </div>
+        </div>
+
+        <div class="sidebar-actions">
+          <button class="sidebar-action" id="newChatBtn" type="button">
+            <i data-lucide="square-pen"></i>
+            <span>New Chat</span>
+          </button>
+        </div>
+
+        <div class="sidebar-label">
+          <span>Recent</span>
+          <i data-lucide="clock-3"></i>
+        </div>
+        <div class="history-list" id="sessionList"></div>
+
+        <div class="sidebar-footer">
+          <div class="mini-card">
+            <i data-lucide="shield-check"></i>
+            <span>Secure workspace</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="chat-panel">
+        <header class="topbar">
+          <div class="title-group">
+            <div class="eyebrow">
+              <span class="status-dot"></span>
+              Command Center
+            </div>
+            <h2 id="chatTitle">CodeNexsus.ai</h2>
+          </div>
+          <div class="controls">
+            <label class="select-wrap" title="Language">
+              <i data-lucide="languages"></i>
+              <select id="languageSelect" aria-label="Language">
+                <option>Auto</option>
+                <option>English</option>
+                <option>Hindi</option>
+                <option>Marwari</option>
+                <option>Sanskrit</option>
+                <option>Gujarati</option>
+              </select>
+            </label>
+            <div class="segment" aria-label="Output mode">
+              <button type="button" class="segment-btn active" data-output="auto">Auto</button>
+              <button type="button" class="segment-btn" data-output="text">Text</button>
+              <button type="button" class="segment-btn" data-output="audio">Audio</button>
+            </div>
+          </div>
+        </header>
+
+        <section class="messages" id="messages" aria-live="polite"></section>
+
+        <section class="agent-strip" id="agentStrip" aria-label="Agent trace">
+          <span><i data-lucide="scan-text"></i>OCR</span>
+          <span><i data-lucide="audio-lines"></i>Speech</span>
+          <span><i data-lucide="files"></i>Documents</span>
+          <span><i data-lucide="film"></i>Video</span>
+          <span><i data-lucide="activity"></i>Sentiment</span>
+          <span><i data-lucide="sparkles"></i>Astrology</span>
+        </section>
+
+        <form class="composer" id="composer">
+          <div class="attachment-row" id="attachmentRow"></div>
+          <div class="composer-inner">
+            <button class="icon-btn" id="attachBtn" type="button" title="Attach files" aria-label="Attach files">
+              <i data-lucide="paperclip"></i>
+            </button>
+            <input id="fileInput" name="files" type="file" multiple hidden>
+            <textarea id="messageInput" name="message" rows="1" placeholder="Message CodeNexsus.ai"></textarea>
+            <button class="icon-btn" id="recordBtn" type="button" title="Record voice" aria-label="Record voice">
+              <i data-lucide="mic"></i>
+            </button>
+            <button class="send-btn" id="sendBtn" type="submit" title="Send" aria-label="Send">
+              <i data-lucide="send-horizontal"></i>
+            </button>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>
